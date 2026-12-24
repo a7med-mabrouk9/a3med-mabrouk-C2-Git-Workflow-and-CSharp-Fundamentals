@@ -6,34 +6,84 @@ decimal grossSales = 210000m;
 decimal returnedProducts = 6000m;
 decimal monthlyTarget = 120000m;
 
-// ========== CALCULATIONS ==========
-decimal netSales = grossSales - returnedProducts;
-decimal achievement = netSales / monthlyTarget * 100;
+// ========== VALIDATION ==========
+bool isValid = true;
+string errorMessage = "";
 
-decimal commissionRate;
+if (basicSalary < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Basic salary cannot be negative.";
+}
+else if (grossSales < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Gross sales cannot be negative.";
+}
+else if (returnedProducts < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot be negative.";
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+}
+else if (monthlyTarget <= 0)
+{
+    isValid = false;
+    errorMessage = "Error: Monthly target must be greater than zero.";
+}
 
-if (achievement < 50)
+if (isValid)
 {
-    commissionRate = 0;
-}
-else if (achievement < 100)
-{
-    commissionRate = 2;
-}
-else if (achievement < 150)
-{
-    commissionRate = 5;
+    // ========== CALCULATIONS ==========
+    decimal netSales = grossSales - returnedProducts;
+    decimal achievement = netSales / monthlyTarget * 100;
+
+    decimal commissionRate;
+
+    if (achievement < 50)
+    {
+        commissionRate = 0;
+    }
+    else if (achievement < 100)
+    {
+        commissionRate = 2;
+    }
+    else if (achievement < 150)
+    {
+        commissionRate = 5;
+    }
+    else
+    {
+        commissionRate = 8;
+    }
+
+    decimal originalCommission = netSales * commissionRate / 100;
+
+    decimal returnRate = returnedProducts / grossSales * 100;
+    decimal deduction = 0;
+
+    if (returnRate > 10)
+    {
+        deduction = originalCommission * 50 / 100;
+    }
+
+    decimal finalCommission = originalCommission - deduction;
+
+    // ========== REPORT ==========
+    Console.WriteLine("SALES REPORT");
+    Console.WriteLine($"Employee Name: {employeeName}");
+    Console.WriteLine($"Basic Salary: {basicSalary:N2}");
+    Console.WriteLine($"Gross Sales: {grossSales:N2}");
+    Console.WriteLine($"Returned Products: {returnedProducts:N2}");
+    Console.WriteLine($"Net Sales: {netSales:N2}");
+    Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
+    Console.WriteLine($"Target Achievement: {achievement:N2}%");
 }
 else
 {
-    commissionRate = 8;
+    Console.WriteLine(errorMessage);
 }
-
-decimal originalCommission = netSales * commissionRate / 100;
-
-// ========== REPORT ==========
-Console.WriteLine($"Employee Name: {employeeName}");
-Console.WriteLine($"Net Sales: {netSales:N2}");
-Console.WriteLine($"Target Achievement: {achievement:N2}%");
-Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
-Console.WriteLine($"Original Commission: {originalCommission:N2}");

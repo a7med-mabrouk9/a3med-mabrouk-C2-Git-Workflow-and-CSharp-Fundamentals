@@ -79,6 +79,17 @@ if (isValid)
 
     decimal finalCommission = originalCommission - deduction;
 
+    // ========== PERFORMANCE BONUS ==========
+    decimal performanceBonus = 0;
+
+    if (achievement >= 150 && returnRate <= 5)
+    {
+        performanceBonus = 2000;
+    }
+
+    // ========== FINAL COMPENSATION ==========
+    decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+
     // ========== REPORT ==========
     Console.WriteLine("SALES REPORT");
     Console.WriteLine($"Employee Name: {employeeName}");
@@ -93,6 +104,8 @@ if (isValid)
     Console.WriteLine($"Original Commission: {originalCommission:N2}");
     Console.WriteLine($"Deduction: {deduction:N2}");
     Console.WriteLine($"Final Commission: {finalCommission:N2}");
+    Console.WriteLine($"Performance Bonus: {performanceBonus:N2}");
+    Console.WriteLine($"Final Monthly Compensation: {finalCompensation:N2}");
 }
 else
 {

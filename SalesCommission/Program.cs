@@ -1,20 +1,53 @@
-﻿// ========== EMPLOYEE DATA ==========
+﻿
+// ========== EMPLOYEE DATA ==========
+
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
 decimal returnedProducts = 6000m;
 decimal monthlyTarget = 120000m;
 
+
 // ========== VALIDATION ==========
 
-// ========== CALCULATIONS ==========
-// Net sales
-decimal netSales = grossSales - returnedProducts;
+bool isValid = true;
+string errorMessage = "";
 
-// ========== REPORT ==========
-Console.WriteLine($"Employee Name: {employeeName}");
-Console.WriteLine($"Basic Salary: {basicSalary:N2}");
-Console.WriteLine($"Gross Sales: {grossSales:N2}");
-Console.WriteLine($"Returned Products: {returnedProducts:N2}");
-Console.WriteLine($"Net Sales: {netSales:N2}");
-Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
+if (basicSalary < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Basic salary cannot be negative.";
+}
+else if (grossSales < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Gross sales cannot be negative.";
+}
+else if (returnedProducts < 0)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot be negative.";
+}
+else if (returnedProducts > grossSales)
+{
+    isValid = false;
+    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+}
+
+
+// ========== CALCULATIONS ==========
+
+if (isValid)
+{
+    decimal netSales = grossSales - returnedProducts;
+
+
+    // ========== REPORT ==========
+
+    Console.WriteLine($"Employee Name: {employeeName}");
+    Console.WriteLine($"Net Sales: {netSales:N2}");
+}
+else
+{
+    Console.WriteLine(errorMessage);
+}

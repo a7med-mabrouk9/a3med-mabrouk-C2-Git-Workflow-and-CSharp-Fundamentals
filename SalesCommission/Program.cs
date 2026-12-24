@@ -1,5 +1,5 @@
 ﻿
-// ========== EMPLOYEE DATA ==========
+ // ========== EMPLOYEE DATA ==========
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
 decimal grossSales = 210000m;
@@ -61,29 +61,11 @@ if (isValid)
         commissionRate = 8;
     }
 
-    decimal originalCommission = netSales * commissionRate / 100;
+decimal originalCommission = netSales * commissionRate / 100;
 
-    decimal returnRate = returnedProducts / grossSales * 100;
-    decimal deduction = 0;
-
-    if (returnRate > 10)
-    {
-        deduction = originalCommission * 50 / 100;
-    }
-
-    decimal finalCommission = originalCommission - deduction;
-
-    // ========== REPORT ==========
-    Console.WriteLine("SALES REPORT");
-    Console.WriteLine($"Employee Name: {employeeName}");
-    Console.WriteLine($"Basic Salary: {basicSalary:N2}");
-    Console.WriteLine($"Gross Sales: {grossSales:N2}");
-    Console.WriteLine($"Returned Products: {returnedProducts:N2}");
-    Console.WriteLine($"Net Sales: {netSales:N2}");
-    Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
-    Console.WriteLine($"Target Achievement: {achievement:N2}%");
-}
-else
-{
-    Console.WriteLine(errorMessage);
-}
+// ========== REPORT ==========
+Console.WriteLine($"Employee Name: {employeeName}");
+Console.WriteLine($"Net Sales: {netSales:N2}");
+Console.WriteLine($"Target Achievement: {achievement:N2}%");
+Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
+Console.WriteLine($"Original Commission: {originalCommission:N2}");

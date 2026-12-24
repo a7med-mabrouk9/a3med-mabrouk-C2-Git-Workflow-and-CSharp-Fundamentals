@@ -82,6 +82,11 @@ if (isValid)
     Console.WriteLine($"Net Sales: {netSales:N2}");
     Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
     Console.WriteLine($"Target Achievement: {achievement:N2}%");
+    Console.WriteLine($"Return Rate: {returnRate:N2}%");
+    Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
+    Console.WriteLine($"Original Commission: {originalCommission:N2}");
+    Console.WriteLine($"Deduction: {deduction:N2}");
+    Console.WriteLine($"Final Commission: {finalCommission:N2}");
 }
 else
 {

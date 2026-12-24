@@ -61,16 +61,18 @@ if (isValid)
         commissionRate = 8;
     }
 
-decimal originalCommission = netSales * commissionRate / 100;
+    decimal originalCommission = netSales * commissionRate / 100;
 
-<<<<<<< HEAD
-// ========== REPORT ==========
-Console.WriteLine($"Employee Name: {employeeName}");
-Console.WriteLine($"Net Sales: {netSales:N2}");
-Console.WriteLine($"Target Achievement: {achievement:N2}%");
-Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
-Console.WriteLine($"Original Commission: {originalCommission:N2}");
-=======
+    decimal returnRate = returnedProducts / grossSales * 100;
+    decimal deduction = 0;
+
+    if (returnRate > 10)
+    {
+        deduction = originalCommission * 50 / 100;
+    }
+
+    decimal finalCommission = originalCommission - deduction;
+
     // ========== REPORT ==========
     Console.WriteLine("SALES REPORT");
     Console.WriteLine($"Employee Name: {employeeName}");
@@ -80,9 +82,13 @@ Console.WriteLine($"Original Commission: {originalCommission:N2}");
     Console.WriteLine($"Net Sales: {netSales:N2}");
     Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
     Console.WriteLine($"Target Achievement: {achievement:N2}%");
+    Console.WriteLine($"Return Rate: {returnRate:N2}%");
+    Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
+    Console.WriteLine($"Original Commission: {originalCommission:N2}");
+    Console.WriteLine($"Deduction: {deduction:N2}");
+    Console.WriteLine($"Final Commission: {finalCommission:N2}");
 }
 else
 {
     Console.WriteLine(errorMessage);
 }
->>>>>>> 1440f04 (Enhance sales report output by adding target achievement percentage)

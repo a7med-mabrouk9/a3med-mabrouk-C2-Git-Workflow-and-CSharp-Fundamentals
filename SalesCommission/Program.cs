@@ -84,7 +84,7 @@ if (isValid)
 
     if (achievement >= 150 && returnRate <= 5)
     {
-        performanceBonus = 2000;
+        performanceBonus = 3000;
     }
 
     // ========== FINAL COMPENSATION ==========

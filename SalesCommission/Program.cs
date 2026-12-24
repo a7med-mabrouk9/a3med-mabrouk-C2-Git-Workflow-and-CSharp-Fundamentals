@@ -90,6 +90,26 @@ if (isValid)
     // ========== FINAL COMPENSATION ==========
     decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
+    // ========== PERFORMANCE STATUS ==========
+    string performanceStatus;
+
+    if (achievement >= 150)
+    {
+        performanceStatus = "Outstanding";
+    }
+    else if (achievement >= 100)
+    {
+        performanceStatus = "Target Achieved";
+    }
+    else if (achievement >= 50)
+    {
+        performanceStatus = "Below Target";
+    }
+    else
+    {
+        performanceStatus = "Needs Improvement";
+    }
+
     // ========== REPORT ==========
     Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
     Console.WriteLine($"Employee Name: {employeeName}");
@@ -106,6 +126,7 @@ if (isValid)
     Console.WriteLine($"Final Commission: {finalCommission:N2}");
     Console.WriteLine($"Performance Bonus: {performanceBonus:N2}");
     Console.WriteLine($"Final Monthly Compensation: {finalCompensation:N2}");
+    Console.WriteLine($"Performance Status: {performanceStatus}");
 }
 else
 {

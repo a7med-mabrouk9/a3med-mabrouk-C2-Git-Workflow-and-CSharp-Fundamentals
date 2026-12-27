@@ -1,4 +1,20 @@
-﻿
+﻿// ========== CONSTANTS ==========
+const decimal FIRST_ACHIEVEMENT_LEVEL = 50m;
+const decimal SECOND_ACHIEVEMENT_LEVEL = 100m;
+const decimal THIRD_ACHIEVEMENT_LEVEL = 150m;
+
+const decimal FIRST_COMMISSION_RATE = 0m;
+const decimal SECOND_COMMISSION_RATE = 2m;
+const decimal THIRD_COMMISSION_RATE = 5m;
+const decimal FOURTH_COMMISSION_RATE = 8m;
+
+const decimal RETURN_DEDUCTION_THRESHOLD = 10m;
+const decimal RETURN_DEDUCTION_RATE = 50m;
+
+const decimal BONUS_ACHIEVEMENT_THRESHOLD = 150m;
+const decimal BONUS_RETURN_LIMIT = 5m;
+const decimal BONUS_AMOUNT = 2000m;
+
 // ========== EMPLOYEE DATA ==========
 string employeeName = "Mona Adel";
 decimal basicSalary = 8000m;
@@ -44,21 +60,21 @@ if (isValid)
 
     decimal commissionRate;
 
-    if (achievement < 50)
+    if (achievement < FIRST_ACHIEVEMENT_LEVEL)
     {
-        commissionRate = 0;
+        commissionRate = FIRST_COMMISSION_RATE;
     }
-    else if (achievement < 100)
+    else if (achievement < SECOND_ACHIEVEMENT_LEVEL)
     {
-        commissionRate = 2;
+        commissionRate = SECOND_COMMISSION_RATE;
     }
-    else if (achievement < 150)
+    else if (achievement < THIRD_ACHIEVEMENT_LEVEL)
     {
-        commissionRate = 5;
+        commissionRate = THIRD_COMMISSION_RATE;
     }
     else
     {
-        commissionRate = 8;
+        commissionRate = FOURTH_COMMISSION_RATE;
     }
 
     decimal originalCommission = netSales * commissionRate / 100;
@@ -72,9 +88,9 @@ if (isValid)
 
     decimal deduction = 0;
 
-    if (returnRate > 10)
+    if (returnRate > RETURN_DEDUCTION_THRESHOLD)
     {
-        deduction = originalCommission * 50 / 100;
+        deduction = originalCommission * RETURN_DEDUCTION_RATE / 100;
     }
 
     decimal finalCommission = originalCommission - deduction;
@@ -82,26 +98,28 @@ if (isValid)
     // ========== PERFORMANCE BONUS ==========
     decimal performanceBonus = 0;
 
-    if (achievement >= 150 && returnRate <= 5)
+    if (achievement >= BONUS_ACHIEVEMENT_THRESHOLD &&
+        returnRate <= BONUS_RETURN_LIMIT)
     {
-        performanceBonus = 2000;
+        performanceBonus = BONUS_AMOUNT;
     }
 
     // ========== FINAL COMPENSATION ==========
-    decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+    decimal finalCompensation =
+        basicSalary + finalCommission + performanceBonus;
 
     // ========== PERFORMANCE STATUS ==========
     string performanceStatus;
 
-    if (achievement >= 150)
+    if (achievement >= THIRD_ACHIEVEMENT_LEVEL)
     {
         performanceStatus = "Outstanding";
     }
-    else if (achievement >= 100)
+    else if (achievement >= SECOND_ACHIEVEMENT_LEVEL)
     {
         performanceStatus = "Target Achieved";
     }
-    else if (achievement >= 50)
+    else if (achievement >= FIRST_ACHIEVEMENT_LEVEL)
     {
         performanceStatus = "Below Target";
     }
@@ -111,22 +129,36 @@ if (isValid)
     }
 
     // ========== REPORT ==========
-    Console.WriteLine("MONTHLY SALES COMPENSATION REPORT");
-    Console.WriteLine($"Employee Name: {employeeName}");
-    Console.WriteLine($"Basic Salary: {basicSalary:N2}");
-    Console.WriteLine($"Gross Sales: {grossSales:N2}");
-    Console.WriteLine($"Returned Products: {returnedProducts:N2}");
-    Console.WriteLine($"Net Sales: {netSales:N2}");
-    Console.WriteLine($"Monthly Target: {monthlyTarget:N2}");
-    Console.WriteLine($"Target Achievement: {achievement:N2}%");
-    Console.WriteLine($"Return Rate: {returnRate:N2}%");
-    Console.WriteLine($"Commission Rate: {commissionRate:N2}%");
-    Console.WriteLine($"Original Commission: {originalCommission:N2}");
-    Console.WriteLine($"Deduction: {deduction:N2}");
-    Console.WriteLine($"Final Commission: {finalCommission:N2}");
-    Console.WriteLine($"Performance Bonus: {performanceBonus:N2}");
-    Console.WriteLine($"Final Monthly Compensation: {finalCompensation:N2}");
-    Console.WriteLine($"Performance Status: {performanceStatus}");
+    const string separator = "==================================================";
+    const string line = "--------------------------------------------------";
+
+    Console.WriteLine(separator);
+    Console.WriteLine("          MONTHLY SALES COMPENSATION REPORT");
+    Console.WriteLine(separator);
+
+    Console.WriteLine("Employee Name".PadRight(30) + ": " + employeeName);
+    Console.WriteLine("Basic Salary".PadRight(30) + $": {basicSalary:N2} EGP");
+    Console.WriteLine(line);
+
+    Console.WriteLine("Gross Sales".PadRight(30) + $": {grossSales:N2} EGP");
+    Console.WriteLine("Returned Products".PadRight(30) + $": {returnedProducts:N2} EGP");
+    Console.WriteLine("Net Sales".PadRight(30) + $": {netSales:N2} EGP");
+    Console.WriteLine("Monthly Target".PadRight(30) + $": {monthlyTarget:N2} EGP");
+    Console.WriteLine("Target Achievement".PadRight(30) + $": {achievement:N2}%");
+    Console.WriteLine("Return Rate".PadRight(30) + $": {returnRate:N2}%");
+    Console.WriteLine(line);
+
+    Console.WriteLine("Commission Rate".PadRight(30) + $": {commissionRate:0.##}%");
+    Console.WriteLine("Original Commission".PadRight(30) + $": {originalCommission:N2} EGP");
+    Console.WriteLine("Commission Deduction".PadRight(30) + $": {deduction:N2} EGP");
+    Console.WriteLine("Final Commission".PadRight(30) + $": {finalCommission:N2} EGP");
+    Console.WriteLine("Performance Bonus".PadRight(30) + $": {performanceBonus:N2} EGP");
+    Console.WriteLine(line);
+
+    Console.WriteLine("Final Compensation".PadRight(30) + $": {finalCompensation:N2} EGP");
+    Console.WriteLine("Performance Status".PadRight(30) + ": " + performanceStatus);
+
+    Console.WriteLine(separator);
 }
 else
 {
